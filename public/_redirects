@@ -47,6 +47,15 @@
 /en/mallar/tidrapport.pdf        /mallar/tidrapport.pdf        301
 /en/mallar/kvitto.pdf            /mallar/kvitto.pdf            301
 
+# Mallsidans strukturerade data byggde PDF-adressen från sidans egen sökväg,
+# så /sv/mallar/ annonserade /sv/mallar/<fil>.pdf. Rättat i TemplatesPage,
+# men adresserna har legat ute och kan redan vara upptäckta.
+/sv/mallar/aktiebok.pdf          /mallar/aktiebok.pdf          301
+/sv/mallar/anstallningsavtal.pdf /mallar/anstallningsavtal.pdf 301
+/sv/mallar/kundfaktura.pdf       /mallar/kundfaktura.pdf       301
+/sv/mallar/tidrapport.pdf        /mallar/tidrapport.pdf        301
+/sv/mallar/kvitto.pdf            /mallar/kvitto.pdf            301
+
 # Videoguiderna finns bara på persiska, eftersom klipptexterna är skrivna
 # på persiska. Rutten byggs ändå för /sv och /en: språkparametrarna kommer
 # från layouten i app/[locale], så sidans egen filtrering biter inte, och

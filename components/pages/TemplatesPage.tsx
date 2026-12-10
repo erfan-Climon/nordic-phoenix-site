@@ -1,5 +1,5 @@
 import { getMallText, mallar, mallUrl } from "@/content/templates";
-import { company, phone, whatsappUrl } from "@/content/site";
+import { company, phone, SITE_URL, whatsappUrl } from "@/content/site";
 import { getDictionary, type Locale, localePath } from "@/lib/i18n";
 import { absolutUrl, breadcrumbJsonLd } from "@/lib/metadata";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
@@ -38,10 +38,11 @@ export function TemplatesPage({ locale }: { locale: Locale }) {
             "@type": "DigitalDocument",
             name: text.titel,
             description: text.beskrivning,
-            url:
-              mall.sort === "egen"
-                ? absolutUrl(localePath(locale, "/mallar")) + mall.fil
-                : mall.url,
+            /* Filerna ligger bara i /mallar/, oavsett språk. Att bygga
+               adressen från sidans egen sökväg gav /sv/mallar/<fil>.pdf och
+               /en/mallar/<fil>.pdf, som inte finns: Google följde dem och
+               Search Console rapporterade 404. Samma adress som knappen. */
+            url: new URL(mallUrl(mall), SITE_URL).toString(),
             /* Utgivaren är den som står bakom blanketten, inte den som
                länkar till den. För byråns egna mallar blir det byrån. */
             publisher: {
