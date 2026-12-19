@@ -183,7 +183,12 @@ function Balte({
     >
       <div
         data-marquee
-        className={`flex w-max items-center gap-[clamp(48px,6vw,92px)] ${
+        /* Vadderingen i slutet är lika stor som mellanrummet. Mellanrum finns
+           bara mellan märkena, så utan den var bältet ett mellanrum för kort
+           och halva bredden ett halvt mellanrum kortare än ett varv: märkena
+           hoppade 24 till 46 pixlar varje gång slingan började om. Ändras
+           mellanrummet ska vadderingen följa med. */
+        className={`flex w-max items-center gap-[clamp(48px,6vw,92px)] pe-[clamp(48px,6vw,92px)] ${
           bakat ? "np-belt-rev" : "np-belt"
         }`}
         /* Riktningen sätts av klassen, som byter tecken i högerläst text.
