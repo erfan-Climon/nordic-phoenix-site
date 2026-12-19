@@ -31,6 +31,8 @@ export type Klipp = {
   permalank: string;
   /** ÅÅÅÅ-MM-DD. Styr ordningen. */
   publicerad: string;
+  /** Speltid i hela sekunder. Visas på stillbilden på /videoguider. */
+  sekunder?: number;
   /**
    * Kort rubrik, en rad. Står inte i klippet utan under det, så den ska gå
    * att läsa utan ljud och säga vad klippet svarar på.
@@ -47,7 +49,7 @@ export type Klipp = {
  * repot. Lägg till ett klipp så här:
  *
  *  1. kopiera `<slug>.mp4` och `<slug>.jpg` till `public/video/klipp/`
- *  2. lägg en post här med datum och länk från inlägget
+ *  2. lägg en post här med datum och länk från inlägget, och gärna speltid
  *
  * Inget annat behöver röras. Ordningen kommer ur `publicerad`, och sektionen
  * dyker upp av sig själv så länge listan inte är tom.
@@ -60,6 +62,7 @@ export const klipp: Klipp[] = [
     permalank:
       "https://www.instagram.com/nordic.phoenix.redovisning/reel/DgpEOvbB59B/",
     publicerad: "2026-12-07",
+    sekunder: 95,
     titel: {
       sv: "Därför ska du spara underlagen i sju år",
       en: "Why you should keep your records for seven years",
@@ -73,6 +76,7 @@ export const klipp: Klipp[] = [
     permalank:
       "https://www.instagram.com/nordic.phoenix.redovisning/reel/DgXCL6iKFK5/",
     publicerad: "2026-11-30",
+    sekunder: 49,
     titel: {
       sv: "Julgåva till personalen, skattefri upp till 600 kronor",
       en: "Christmas gifts for staff, tax-free up to SEK 600",
@@ -86,6 +90,7 @@ export const klipp: Klipp[] = [
     permalank:
       "https://www.instagram.com/nordic.phoenix.redovisning/reel/DgFA_Ktmlcg/",
     publicerad: "2026-11-23",
+    sekunder: 94,
     titel: {
       sv: "Växa-stöd när du anställer din första och andra medarbetare",
       en: "Växa-stöd when you hire your first and second employee",
@@ -99,6 +104,7 @@ export const klipp: Klipp[] = [
     permalank:
       "https://www.instagram.com/nordic.phoenix.redovisning/reel/Dfy_q3jiZUw/",
     publicerad: "2026-11-16",
+    sekunder: 88,
     titel: {
       sv: "Företagskortet gör inte köpet till en företagskostnad",
       en: "The company card does not make a purchase a business expense",
@@ -112,6 +118,7 @@ export const klipp: Klipp[] = [
     permalank:
       "https://www.instagram.com/nordic.phoenix.redovisning/reel/De_fJPtnNv-/",
     publicerad: "2026-10-27",
+    sekunder: 117,
     titel: {
       sv: "Tre lagliga sätt att ta ut pengar ur ditt AB",
       en: "Three legal ways to take money out of your limited company",
@@ -125,6 +132,7 @@ export const klipp: Klipp[] = [
     permalank:
       "https://www.instagram.com/nordic.phoenix.redovisning/reel/DfO8mZrD7LV/",
     publicerad: "2026-11-02",
+    sekunder: 77,
     titel: {
       sv: "Vad preliminärskatt är, och hur du ändrar den",
       en: "What preliminary tax is, and how you change it",
@@ -138,6 +146,7 @@ export const klipp: Klipp[] = [
     permalank:
       "https://www.instagram.com/nordic.phoenix.redovisning/reel/Dfg9k_cmS-9/",
     publicerad: "2026-11-10",
+    sekunder: 67,
     titel: {
       sv: "Pengar på kontot är inte samma sak som vinst",
       en: "Money in the account is not the same as profit",

@@ -386,9 +386,12 @@ export const en: Dictionary = {
     h1a: "Watch first,",
     h1b: "read after.",
     intro:
-      "Each clip takes a question business owners ask often. Below the film you find the same thing in writing, for anyone who would rather read or search the text.",
+      "Each clip takes a question business owners ask often. With every film you find the same thing in writing, for anyone who would rather read or search the text.",
     lasArtikeln: "Read the article",
     foljText: "New clips every week on Instagram.",
+    senaste: "Latest video",
+    fler: "More videos",
+    stang: "Close",
   },
 
   blog: {

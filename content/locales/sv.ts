@@ -398,9 +398,12 @@ export const sv = {
     h1a: "Se först,",
     h1b: "läs sedan.",
     intro:
-      "Varje klipp tar en fråga som företagare ställer ofta. Under filmen finns samma sak i skrift, för den som hellre läser eller vill kunna söka i texten.",
+      "Varje klipp tar en fråga som företagare ställer ofta. Till varje film finns samma sak i skrift, för den som hellre läser eller vill kunna söka i texten.",
     lasArtikeln: "Läs artikeln",
     foljText: "Nya klipp varje vecka på Instagram.",
+    senaste: "Senaste videon",
+    fler: "Fler videor",
+    stang: "Stäng",
   },
 
   blog: {
