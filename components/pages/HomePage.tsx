@@ -38,9 +38,9 @@ export function HomePage({ locale }: { locale: Locale }) {
           vilka vi är, och klippen är Ali själv. Ljus botten mot Oms mörka. */}
       <Klipp t={t} locale={locale} />
       {showsPricing() ? <Pricing t={t} /> : null}
-      <Languages t={t} />
+      <Languages t={t} locale={locale} />
       <Process t={t} />
-      <Sweden t={t} />
+      <Sweden t={t} locale={locale} />
       <WhyUs t={t} />
       <KontaktSektion locale={locale} />
       <CtaBanner t={t} />

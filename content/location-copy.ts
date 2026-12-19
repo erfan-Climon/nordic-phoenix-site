@@ -1,6 +1,6 @@
 import { type Location, locations } from "@/content/locations";
 import { locationsFa } from "@/content/locations.fa";
-import { type Locale, locales } from "@/lib/i18n";
+import { type Locale, localePath, locales } from "@/lib/i18n";
 
 /**
  * Den översättningsbara delen av en ortssida. Utanför står `slug`, `partOf`
@@ -62,4 +62,20 @@ export function hasTranslatedLocations(locale: Locale): boolean {
 /** Språk där ortsöversikten finns, alltså har något att visa. */
 export function localesWithLocationIndex(): Locale[] {
   return locales.filter(hasTranslatedLocations);
+}
+
+/**
+ * Adressen till ortssidorna för den som läser på ett visst språk.
+ *
+ * Ortssidorna är svenska och persiska. Läsare på andra språk får svenskan,
+ * som alltid har alla orter. Adresserna skrevs tidigare utan språkprefix på
+ * tre ställen, och när roten blev persisk ledde de svenska och engelska
+ * sidorna till persiska ortssidor.
+ */
+export function ortPath(locale: Locale, slug?: string): string {
+  const sprak = hasTranslatedLocations(locale) ? locale : "sv";
+  return localePath(
+    sprak,
+    slug ? `/redovisningsbyra/${slug}` : "/redovisningsbyra",
+  );
 }

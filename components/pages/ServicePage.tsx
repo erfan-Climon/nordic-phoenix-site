@@ -1,11 +1,19 @@
 import Link from "next/link";
+import { ArtikelRutnat } from "@/components/blogg/ArtikelRutnat";
 import { CheckMark } from "@/components/ui/icons";
+import {
+  PERSISK_HUVUDSIDA,
+  artiklarForTjanst,
+  lankTexterFa,
+} from "@/content/inre-lankar";
+import { ortPath } from "@/content/location-copy";
 import { cities } from "@/content/locations";
 import { getService, type Service } from "@/content/services";
 import { getServiceCopy } from "@/content/service-copy";
 import { company, phone, whatsappUrl } from "@/content/site";
 import { getDictionary, htmlLang, type Locale, localePath } from "@/lib/i18n";
 import { absolutUrl, breadcrumbJsonLd } from "@/lib/metadata";
+import { forstaMeningen } from "@/lib/text";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
 import { showsPricing } from "@/lib/pricing-visible";
 
@@ -89,6 +97,9 @@ export function ServicePage({
     .map((slug) => getService(slug))
     .filter((r): r is Service => Boolean(r));
 
+  /** Guiderna som hör till tjänsten, bara på persiska. */
+  const guider = locale === "fa" ? artiklarForTjanst(service.slug, locale) : [];
+
   /** Ett urval orter, så att tjänstesidan hänger ihop med den lokala sökningen. */
   const topCities = cities.slice(0, 6);
 
@@ -152,7 +163,15 @@ export function ServicePage({
           {locale === "fa" ? (
             <p className="m-0 mb-[clamp(28px,3vw,40px)] max-w-[60ch] font-sans text-[clamp(15px,1.2vw,17px)] leading-[1.7] text-text-muted">
               برای ایرانیان، افغان‌ها و همه فارسی‌زبانان در سراسر سوئد؛ به فارسی
-              و دری.
+              و دری.{" "}
+              {/* Länken till den persiska huvudsidan. Den nåddes tidigare bara
+                  från sidfoten, trots att det är sidan som ska bli etta. */}
+              <Link
+                href={PERSISK_HUVUDSIDA}
+                className="text-accent-ink underline underline-offset-4"
+              >
+                {lankTexterFa.huvudsida}
+              </Link>
             </p>
           ) : null}
 
@@ -350,6 +369,18 @@ export function ServicePage({
         </div>
       </section>
 
+      {/* --- Guider som hör till tjänsten ---------------------------------- */}
+      {guider.length > 0 ? (
+        <section className="bg-page text-text">
+          <div className="mx-auto max-w-[var(--content-max)] px-[var(--pad-x)] pt-[var(--pad-y-light)]">
+            <h2 className="np-h2 mb-[clamp(28px,3vw,40px)] text-[length:var(--fs-h3)] leading-[1.2]">
+              {lankTexterFa.artiklar}
+            </h2>
+            <ArtikelRutnat poster={guider} locale={locale} />
+          </div>
+        </section>
+      ) : null}
+
       {/* --- Andra tjänster ---------------------------------------------- */}
       <section className="bg-page text-text">
         <div className="mx-auto max-w-[var(--content-max)] px-[var(--pad-x)] py-[var(--pad-y-light)]">
@@ -357,20 +388,25 @@ export function ServicePage({
             {s.related}
           </h2>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-0 border-t border-l border-[var(--hairline-light)]">
-            {related.map((r) => (
-              <Link
-                key={r.slug}
-                href={`${base}/${r.slug}`}
-                className="border-r border-b border-[var(--hairline-light)] p-[clamp(24px,3vw,36px)] text-inherit no-underline transition-colors duration-300 hover:bg-[rgba(240,103,0,.05)]"
-              >
-                <h3 className="np-h3 mb-3 text-[length:var(--fs-h3-sm)] leading-[1.25]">
-                  {r.name}
-                </h3>
-                <p className="m-0 font-sans text-[14px] leading-[1.65] text-text-muted">
-                  {r.intro.split(". ")[0]}.
-                </p>
-              </Link>
-            ))}
+            {/* Namn och text på sidans språk. Här lästes svenskan rakt av, så
+                persiska och engelska besökare fick tre svenska rutor. */}
+            {related.map((r) => {
+              const text = getServiceCopy(r, locale);
+              return (
+                <Link
+                  key={r.slug}
+                  href={`${base}/${r.slug}`}
+                  className="border-r border-b border-[var(--hairline-light)] p-[clamp(24px,3vw,36px)] text-inherit no-underline transition-colors duration-300 hover:bg-[rgba(240,103,0,.05)]"
+                >
+                  <h3 className="np-h3 mb-3 text-[length:var(--fs-h3-sm)] leading-[1.25]">
+                    {text.name}
+                  </h3>
+                  <p className="m-0 font-sans text-[14px] leading-[1.65] text-text-muted">
+                    {forstaMeningen(text.intro)}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -388,14 +424,14 @@ export function ServicePage({
             {topCities.map((c) => (
               <Link
                 key={c.slug}
-                href={`/redovisningsbyra/${c.slug}`}
+                href={ortPath(locale, c.slug)}
                 className="border border-[var(--hairline-light)] px-5 py-3 font-mono text-[12px] tracking-[.12em] text-text no-underline uppercase transition-colors duration-300 hover:border-accent hover:text-accent-ink"
               >
                 {c.name}
               </Link>
             ))}
             <Link
-              href="/redovisningsbyra"
+              href={ortPath(locale)}
               className="border border-[var(--hairline-light)] px-5 py-3 font-mono text-[12px] tracking-[.12em] text-accent-ink no-underline uppercase transition-colors duration-300 hover:border-accent"
             >
               {s.allCities}

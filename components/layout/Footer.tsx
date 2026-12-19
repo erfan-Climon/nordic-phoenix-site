@@ -9,10 +9,7 @@ import {
   socialaKanaler,
   whatsappUrl,
 } from "@/content/site";
-import {
-  hasTranslatedLocations,
-  localesForLocation,
-} from "@/content/location-copy";
+import { localesForLocation, ortPath } from "@/content/location-copy";
 import { type Locale, localePath } from "@/lib/i18n";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
 import { SamtyckeLank } from "@/components/layout/SamtyckeLank";
@@ -128,14 +125,7 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
             <Link href={localePath(locale, "/tjanster")} className={linkClass}>
               {t.nav.services}
             </Link>
-            <Link
-              href={
-                hasTranslatedLocations(locale)
-                  ? localePath(locale, "/redovisningsbyra")
-                  : "/redovisningsbyra"
-              }
-              className={linkClass}
-            >
+            <Link href={ortPath(locale)} className={linkClass}>
               {t.locationPage.locations}
             </Link>
             {/* Mallsidan finns på alla tre språk. Den ligger i footern och

@@ -1,14 +1,15 @@
 import Link from "next/link";
 import type { Dictionary } from "@/content/locales/sv";
+import { ortPath } from "@/content/location-copy";
 import { cities as locationCities } from "@/content/locations";
 import { cityRowSplit } from "@/content/site";
+import type { Locale } from "@/lib/i18n";
 
-export function Sweden({ t }: { t: Dictionary }) {
+export function Sweden({ t, locale }: { t: Dictionary; locale: Locale }) {
   /**
    * Ordningen i ordlistornas `cities` matchar ordningen i `locations`, så
-   * index kopplar ihop det översatta namnet med rätt ortssida. Sidorna finns
-   * bara på svenska, men de är relevanta oavsett vilket språk besökaren läser
-   * sajten på.
+   * index kopplar ihop det översatta namnet med rätt ortssida. `ortPath`
+   * väljer språk: engelska läsare får den svenska sidan.
    */
   const cities = t.sweden.cities.map((name, i) => ({
     name,
@@ -70,7 +71,7 @@ export function Sweden({ t }: { t: Dictionary }) {
       return (
         <Link
           key={`${item.name}-${i}`}
-          href={`/redovisningsbyra/${item.slug}`}
+          href={ortPath(locale, item.slug)}
           aria-hidden={duplicate || undefined}
           tabIndex={duplicate ? -1 : undefined}
           className={`${cityClass} ${färg}`}

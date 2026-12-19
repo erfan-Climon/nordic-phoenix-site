@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArtikelRutnat } from "@/components/blogg/ArtikelRutnat";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
+import { huvudsidansGuider, lankTexterFa } from "@/content/inre-lankar";
 import { cities } from "@/content/locations";
 import { services } from "@/content/services";
 import { getServiceCopy } from "@/content/service-copy";
@@ -297,6 +299,17 @@ export default function Page() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* Guiderna på persiska. Står efter frågorna: de svarar kort, guiderna
+          förklarar samma ämnen på djupet. */}
+      <section className="bg-page text-text">
+        <div className="mx-auto max-w-[var(--content-max)] px-[var(--pad-x)] py-[var(--pad-y-light)]">
+          <h2 className="np-h2 mb-[clamp(28px,3.5vw,44px)] text-[length:var(--fs-h2-sm)] leading-[1.25]">
+            {lankTexterFa.artiklar}
+          </h2>
+          <ArtikelRutnat poster={huvudsidansGuider("fa")} locale="fa" />
         </div>
       </section>
 

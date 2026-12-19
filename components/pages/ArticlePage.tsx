@@ -1,14 +1,22 @@
 import Image from "next/image";
 import { KlippSpelare } from "@/components/ui/KlippSpelare";
 import Link from "next/link";
+import { ArtikelRutnat } from "@/components/blogg/ArtikelRutnat";
 import { Innehallsforteckning } from "@/components/blogg/Innehallsforteckning";
 import { GooglePreferredSource } from "@/components/ui/GooglePreferredSource";
 import { publiceradeKlipp } from "@/content/klipp";
 import type { Article } from "@/content/blog";
 import { type ArticleCopy, articleAuthor } from "@/content/blog-copy";
+import {
+  lankTexterFa,
+  relateradeArtiklar,
+  tjansterForArtikel,
+} from "@/content/inre-lankar";
+import { getServiceCopy } from "@/content/service-copy";
 import { SITE_URL, company, whatsappUrl } from "@/content/site";
 import { type Locale, getDictionary, htmlLang, localePath } from "@/lib/i18n";
 import { absolutUrl, breadcrumbJsonLd } from "@/lib/metadata";
+import { forstaMeningen } from "@/lib/text";
 
 /**
  * `article` bär strukturen som är lika på alla språk: slug, datum, bild och
@@ -105,6 +113,11 @@ export function ArticlePage({
   const artikelklipp = article.klipp
     ? publiceradeKlipp.find((k) => k.slug === article.klipp)
     : undefined;
+
+  /* Vägen vidare, bara på persiska. Se content/inre-lankar.ts. */
+  const tjanster = locale === "fa" ? tjansterForArtikel(article.slug) : [];
+  const relaterade =
+    locale === "fa" ? relateradeArtiklar(article.slug, locale) : [];
 
   return (
     <>
@@ -394,6 +407,35 @@ export function ArticlePage({
             </dl>
           </section>
 
+          {/* Tjänsten artikeln handlar om. Står direkt när texten är slut,
+            före källor och skribent: den som läst klart och vill ha hjälp
+            ska inte behöva leta i menyn efter rätt sida. */}
+          {tjanster.length > 0 ? (
+            <section className="mt-[clamp(48px,6vw,72px)] border-s-4 border-accent bg-surface p-[clamp(24px,3vw,36px)]">
+              <h2 className="np-mono m-0 mb-5 font-mono text-[11px] tracking-[.24em] text-text-meta uppercase">
+                {lankTexterFa.tjanst}
+              </h2>
+              <ul className="m-0 flex list-none flex-col gap-5 p-0">
+                {tjanster.map((tjanst) => {
+                  const text = getServiceCopy(tjanst, locale);
+                  return (
+                    <li key={tjanst.slug}>
+                      <Link
+                        href={`${localePath(locale, "/tjanster")}/${tjanst.slug}`}
+                        className="font-heading text-[22px] leading-[1.35] text-accent-ink underline-offset-[6px] hover:underline"
+                      >
+                        {text.name}
+                      </Link>
+                      <p className="m-0 mt-2 font-sans text-[15px] leading-[1.75] text-text-muted">
+                        {forstaMeningen(text.intro)}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ) : null}
+
           {/* Källorna står mellan frågorna och skribenten: först vad som
             påstås, sedan varifrån det kommer, sist vem som svarar för det.
 
@@ -484,6 +526,17 @@ export function ArticlePage({
           </div>
         </article>
       </div>
+
+      {/* Sist på sidan, efter uppmaningen: den som inte vill höra av sig än
+          ska ha något mer att läsa i stället för en återvändsgränd. */}
+      {relaterade.length > 0 ? (
+        <section className="mx-auto max-w-[1320px] px-[var(--pad-x)] pb-[clamp(96px,12vw,160px)]">
+          <h2 className="np-h2 mb-[clamp(28px,3vw,40px)] text-[length:var(--fs-h3)] leading-[1.2]">
+            {lankTexterFa.artiklar}
+          </h2>
+          <ArtikelRutnat poster={relaterade} locale={locale} />
+        </section>
+      ) : null}
     </>
   );
 }
