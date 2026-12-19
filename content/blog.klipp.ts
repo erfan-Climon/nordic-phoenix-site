@@ -10,16 +10,263 @@ import type { Article } from "@/content/blog";
  * så att den visas högt upp i artikeln.
  *
  * Bara klipp som redan ligger ute på Instagram står här, av samma skäl som
- * i `klipp.ts`: sajten ska inte publicera före kontot. Tre klipp återstår,
- * och deras texter finns färdiga i underlaget från 16 november 2026:
- * julgåvan, bayegani-madarek-hesabdari och vaxa-stod-estekhdam. Lägg in dem
- * med klippets faktiska publiceringsdatum när filmen går ut.
+ * i `klipp.ts`: sajten ska inte publicera före kontot. Datumet är klippets
+ * publiceringsdatum på Instagram.
+ *
+ * Bilden till varje artikel är en stillbild ur artikelns eget klipp,
+ * beskuren till 3:2. Ingen artikel läggs in utan bild.
  *
  * Sakuppgifterna är kontrollerade mot Skatteverket och Bokföringsnämnden i
  * november 2026. Där klippet förenklar följer texten myndigheten, inte
- * klippet. Det gäller särskilt räkneexemplet för preliminärskatt.
+ * klippet. Det gäller särskilt räkneexemplet för preliminärskatt. De tre
+ * artiklarna från slutet av november och december är kontrollerade den
+ * 19 december 2026. I arkivklippet sägs att Skatteverket kan gå sju år
+ * tillbaka. Sju år är tiden underlagen ska sparas; efterbeskattning går
+ * högst sex år, och det är så texten säger.
  */
 export const klippartiklar: Article[] = [
+  {
+    slug: "bayegani-madarek-hesabdari",
+    endastSprak: "fa",
+    klipp: "spara-underlagen-sju-ar",
+    tag: "حسابداری",
+    date: "دسامبر ۲۰۲۶",
+    published: "2026-12-07",
+    readingMinutes: 4,
+    title: "بایگانی مدارک حسابداری: چرا باید رسیدها را هفت سال نگه دارید",
+    titleLead: "بایگانی مدارک حسابداری:",
+    titleAccent: "چرا باید رسیدها را هفت سال نگه دارید",
+    excerpt:
+      "Skatteverket می‌تواند سال‌ها بعد درباره moms و هزینه‌های شرکت سؤال کند. ببینید چه مدارکی را، چطور و تا چه زمانی باید نگه دارید.",
+    intro:
+      "«من که یادم نمیاد هفت سال پیش چیکار کردم!» درست است، و دقیقاً به همین دلیل باید مدارک را نگه دارید. وقتی Skatteverket سال‌ها بعد سؤال می‌کند، حافظه شما کافی نیست؛ سند لازم است.",
+    image: "/assets/blogg/bayegani-madarek-hesabdari.webp",
+    imageAlt:
+      "علی نهرودی از ققنوس شمالی درباره بایگانی مدارک حسابداری توضیح می‌دهد",
+    metaTitle: "بایگانی مدارک حسابداری در سوئد: قانون هفت سال | Nordic Phoenix",
+    metaDescription:
+      "رسیدها و فاکتورهای شرکت را در سوئد چند سال باید نگه داشت؟ قانون هفت سال، نگهداری دیجیتال یا کاغذی و شماره verifikation به زبان ساده.",
+    blocks: [
+      { type: "heading", text: "مدارک را چند سال باید نگه داشت؟" },
+      {
+        type: "paragraph",
+        text: "طبق قانون حسابداری سوئد (bokföringslagen) مدارک حسابداری باید تا هفت سال پس از پایان سال تقویمی‌ای که سال مالی در آن تمام شده نگهداری شوند. مثال: اگر سال مالی شما ۳۱ دسامبر ۲۰۲۴ تمام شده باشد، مدارک آن سال را باید تا پایان سال ۲۰۳۱ نگه دارید.",
+      },
+      { type: "heading", text: "Skatteverket چه سؤالی ممکن است بپرسد؟" },
+      {
+        type: "paragraph",
+        text: "فرض کنید سال ۲۰۳۰ است و Skatteverket درباره سال ۲۰۲۴ از شما سؤال می‌کند. اگر اطلاعات نادرستی داده شده باشد، Skatteverket می‌تواند تا شش سال بعد مالیات را اصلاح کند. سؤال‌ها معمولاً از این جنس هستند:",
+      },
+      {
+        type: "list",
+        items: [
+          "درآمد مشمول مالیات و moms را چطور حساب کرده‌اید؟",
+          "مبلغ moms که از Skatteverket پس گرفته‌اید مربوط به کدام خریدهاست؟",
+          "کدام هزینه‌ها را در شرکت ثبت کرده‌اید و سند آن‌ها کجاست؟",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "اگر نتوانید سند را نشان دهید، ممکن است کسر هزینه یا moms پذیرفته نشود و علاوه بر مالیات، جریمه مالیاتی (skattetillägg) هم بپردازید. بی‌توجهی جدی به حسابداری می‌تواند پیامد حقوقی هم داشته باشد.",
+      },
+      { type: "heading", text: "دیجیتال یا کاغذی، هر دو ممکن است" },
+      {
+        type: "list",
+        items: [
+          "دیجیتال: در نرم‌افزارهایی مثل Fortnox یا Visma سند را مستقیم به ثبت حسابداری (verifikation) وصل کنید.",
+          "کاغذی: شماره verifikation را روی هر رسید بنویسید و آن‌ها را به ترتیب بایگانی کنید.",
+          "رسید دیجیتال، مثلاً فاکتور PDF، باید به همان شکل دیجیتال که دریافت شده نگهداری شود. چاپ کردن آن کافی نیست.",
+        ],
+      },
+      { type: "heading", text: "آیا می‌توان رسید کاغذی را دور انداخت؟" },
+      {
+        type: "paragraph",
+        text: "از اول ژوئیه ۲۰۲۴ بله، به شرط اینکه رسید را اسکن یا عکس‌برداری کرده باشید و مطمئن باشید اطلاعات آن تغییر نمی‌کند و از بین نمی‌رود. قبل از دور انداختن نگاه کنید که تاریخ، مبلغ، moms و نام فروشنده در تصویر خوانا باشد.",
+      },
+      { type: "heading", text: "یک عادت ساده" },
+      {
+        type: "paragraph",
+        text: "رسید را همان روز خرید ثبت کنید. هر سندی که امروز به شماره verifikation وصل شود، چند سال دیگر در چند ثانیه پیدا می‌شود.",
+      },
+    ],
+    checklist: [],
+    faq: [],
+    cta: "مطمئن نیستید مدارک شرکتتان کامل است؟ با ما تماس بگیرید تا بایگانی شما را با هم بررسی کنیم.",
+    kallor: [
+      {
+        titel: "Skatteverket, Bokföring, vad kräver lagen?",
+        url: "https://www.skatteverket.se/foretag/drivaforetag/bokforingochbokslut/bokforingvadkraverlagen.4.18e1b10334ebe8bc80005195.html",
+      },
+      {
+        titel: "Bokföringsnämnden, Arkivering",
+        url: "https://www.bfn.se/fragor-och-svar/arkivering/",
+      },
+      {
+        titel: "Skatteverket, Rätta oriktig uppgift på eget initiativ, för företag",
+        url: "https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka/skattetillaggforforetag/sjalvrattelseavdeklarationforetag.4.2cf1b5cd163796a5c8bc43e.html",
+      },
+    ],
+  },
+
+  {
+    slug: "hadiye-krismas-karkonan",
+    endastSprak: "fa",
+    klipp: "julgava-till-personalen",
+    tag: "کارفرما",
+    date: "نوامبر ۲۰۲۶",
+    published: "2026-11-30",
+    readingMinutes: 3,
+    title: "هدیه کریسمس به کارمندان: تا ۶۰۰ کرون بدون مالیات",
+    titleLead: "هدیه کریسمس به کارمندان:",
+    titleAccent: "تا ۶۰۰ کرون بدون مالیات",
+    excerpt:
+      "هدیه کریسمس تا سقف ۶۰۰ کرون با moms برای کارمند بدون مالیات است. ببینید چرا یک کرون بیشتر همه چیز را عوض می‌کند.",
+    intro:
+      "می‌خواهید امسال به کارمندانتان هدیه کریسمس (julgåva) بدهید؟ خبر خوب این است که شرکت می‌تواند آن را هزینه کند و کارمند مالیاتی نمی‌پردازد. فقط باید سقف مبلغ و نوع هدیه را رعایت کنید.",
+    image: "/assets/blogg/hadiye-krismas-karkonan.webp",
+    imageAlt:
+      "علی نهرودی از ققنوس شمالی درباره هدیه کریسمس به کارمندان توضیح می‌دهد",
+    metaTitle: "هدیه کریسمس به کارمندان در سوئد (Julgåva) | Nordic Phoenix",
+    metaDescription:
+      "هدیه کریسمس به کارمندان تا ۶۰۰ کرون با moms بدون مالیات است. شرایط، هدیه نقدی، کارت هدیه و ثبت هزینه در شرکت به زبان فارسی.",
+    blocks: [
+      { type: "heading", text: "قانون ۶۰۰ کرون" },
+      {
+        type: "paragraph",
+        text: "اگر ارزش هدیه برای هر کارمند حداکثر ۶۰۰ کرون با احتساب moms باشد:",
+      },
+      {
+        type: "list",
+        items: [
+          "کارمند برای آن مالیات نمی‌دهد.",
+          "شرکت برای آن arbetsgivaravgift نمی‌پردازد.",
+          "شرکت می‌تواند آن را به عنوان هزینه ثبت کند و moms خرید را هم کسر کند.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "هزینه‌های اداری و ارسال هدیه جزو این ۶۰۰ کرون حساب نمی‌شود.",
+      },
+      { type: "heading", text: "اگر هدیه ۶۵۰ کرون شد چه؟" },
+      {
+        type: "paragraph",
+        text: "در این صورت فقط ۵۰ کرون اضافه مشمول مالیات نمی‌شود، بلکه کل هدیه از اولین کرون مشمول مالیات است. کارمند باید برای تمام ارزش آن مالیات بدهد و شرکت هم arbetsgivaravgift بپردازد. پس قیمت را همیشه با moms حساب کنید.",
+      },
+      { type: "heading", text: "هدیه نباید پول باشد" },
+      {
+        type: "list",
+        items: [
+          "پول نقد یا واریز به حساب: بدون مالیات نیست و مثل حقوق حساب می‌شود.",
+          "کارت هدیه‌ای که بتوان آن را با پول عوض کرد: مثل پول نقد است.",
+          "یک کالا، مثلاً سبد خوراکی یا وسیله خانه: تا ۶۰۰ کرون مشکلی ندارد.",
+        ],
+      },
+      { type: "heading", text: "هدیه برای همه، نه فقط یک نفر" },
+      {
+        type: "paragraph",
+        text: "هدیه کریسمس باید به همه کارمندان یا به گروه بزرگی از آن‌ها داده شود. اگر فقط به یک نفر از میان چند کارمند هدیه بدهید، ممکن است بدون مالیات حساب نشود.",
+      },
+      { type: "heading", text: "قبل از خرید" },
+      {
+        type: "paragraph",
+        text: "قیمت هر هدیه را با moms کنترل کنید، رسید را نگه دارید و روی آن بنویسید که هدیه کریسمس برای چه کسانی بوده است.",
+      },
+    ],
+    checklist: [],
+    faq: [],
+    cta: "درباره هدیه یا مزایای کارمندان سؤال دارید؟ قبل از خرید با ما تماس بگیرید.",
+    kallor: [
+      {
+        titel: "Skatteverket, Gåvor till anställda",
+        url: "https://www.skatteverket.se/foretag/arbetsgivare/lonochersattning/formaner/gavor.4.5b35a6251761e691420c9e.html",
+      },
+    ],
+  },
+
+  {
+    slug: "vaxa-stod-estekhdam",
+    endastSprak: "fa",
+    klipp: "vaxa-stod-vid-anstallning",
+    tag: "کارفرما",
+    date: "نوامبر ۲۰۲۶",
+    published: "2026-11-23",
+    readingMinutes: 4,
+    title: "Växa-stöd: کمک دولت سوئد برای استخدام کارمند اول و دوم",
+    titleLead: "Växa-stöd:",
+    titleAccent: "کمک دولت سوئد برای استخدام کارمند اول و دوم",
+    excerpt:
+      "با Växa-stöd سهم شما از حق بیمه کارفرما به جای ۳۱٫۴۲٪ می‌تواند ۱۰٫۲۱٪ باشد. ببینید چه شرکت‌هایی و چطور می‌توانند درخواست بدهند.",
+    intro:
+      "در سوئد شرکت دارید و می‌خواهید اولین یا دومین کارمندتان را استخدام کنید؟ دولت با Växa-stöd (وکسا استود) بخشی از هزینه را برمی‌گرداند تا شرکت‌های کوچک بتوانند رشد کنند.",
+    image: "/assets/blogg/vaxa-stod-estekhdam.webp",
+    imageAlt:
+      "علی نهرودی از ققنوس شمالی درباره Växa-stöd و استخدام توضیح می‌دهد",
+    metaTitle: "Växa-stöd به فارسی: کمک استخدام در سوئد | Nordic Phoenix",
+    metaDescription:
+      "Växa-stöd چیست؟ شرایط، سقف حقوق ۳۵ هزار کرون، مدت ۲۴ ماه و روش درخواست ماهانه از Skatteverket برای کارمند اول و دوم، به زبان فارسی.",
+    blocks: [
+      { type: "heading", text: "Växa-stöd چیست؟" },
+      {
+        type: "paragraph",
+        text: "کارفرما علاوه بر حقوق، ۳۱٫۴۲٪ arbetsgivaravgift می‌پردازد. با Växa-stöd هزینه نهایی شما برای کارمند اول و دوم فقط ۱۰٫۲۱٪ است. این کمک برای حقوق تا سقف ۳۵ هزار کرون در ماه و حداکثر برای ۲۴ ماه پشت سر هم داده می‌شود.",
+      },
+      { type: "heading", text: "یک مثال با دو کارمند" },
+      {
+        type: "list",
+        items: [
+          "حقوق هر کارمند: ۳۵ هزار کرون در ماه.",
+          "بازپرداخت برای هر کارمند: ۲۱٫۲۱٪ از حقوق، یعنی حدود ۷٬۴۰۰ کرون در ماه.",
+          "برای دو کارمند: نزدیک به ۱۵ هزار کرون در ماه.",
+        ],
+      },
+      { type: "heading", text: "شرایط اصلی" },
+      {
+        type: "list",
+        items: [
+          "شرکت از اول ژانویه ۲۰۲۴ هیچ کارمندی نداشته یا فقط یک کارمند داشته است.",
+          "اگر از قبل یک کارمند داشته‌اید، می‌توانید فقط برای یک نفر دیگر کمک بگیرید.",
+          "استخدام باید حداقل سه ماه پشت سر هم و حداقل ۲۰ ساعت در هفته باشد.",
+          "مالک و مدیر شرکت و بستگان نزدیک آن‌ها شامل این کمک نمی‌شوند.",
+        ],
+      },
+      { type: "heading", text: "از سال ۲۰۲۶ باید برای هر ماه درخواست بدهید" },
+      {
+        type: "paragraph",
+        text: "روش کار عوض شده است. قبلاً کاهش مستقیم در اظهارنامه انجام می‌شد، اما از دوره ژانویه ۲۰۲۶ به این ترتیب است:",
+      },
+      {
+        type: "list",
+        items: [
+          "اول arbetsgivardeklaration همان ماه را می‌فرستید و حق بیمه کامل را می‌پردازید.",
+          "بعد درخواست بازپرداخت را در سرویس اینترنتی Skatteverket ثبت می‌کنید.",
+          "اگر درخواست تأیید شود، مبلغ به skattekonto شرکت واریز می‌شود.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "مهلت درخواست یک سال پس از همان ماه است. حسابدار شما هم می‌تواند این کار را انجام دهد، اما باید در Skatteverket برای Växa-stöd به عنوان نماینده (ombud) ثبت شده باشد. نمایندگی معمولی برای اظهارنامه کافی نیست.",
+      },
+      { type: "heading", text: "قبل از امضای قرارداد بررسی کنید" },
+      {
+        type: "paragraph",
+        text: "Skatteverket می‌تواند بعداً هم درخواست را کنترل کند و برای اطلاعات نادرست جریمه بگیرد. بهتر است شرایط شرکت و کارمند را پیش از استخدام بررسی کنید و بودجه را طوری بچینید که پرداخت حق بیمه کامل در ابتدا برایتان مشکلی نسازد.",
+      },
+    ],
+    checklist: [],
+    faq: [],
+    cta: "می‌خواهید بدانید شرکت شما شامل Växa-stöd می‌شود یا نه؟ قبل از استخدام با ما تماس بگیرید.",
+    kallor: [
+      {
+        titel: "Skatteverket, Regler för växa-stöd",
+        url: "https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/vaxastod/reglerforvaxastod.4.361dc8c15312eff6fd37447.html",
+      },
+      {
+        titel: "Skatteverket, Ansök om växa-stöd",
+        url: "https://www.skatteverket.se/foretag/arbetsgivare/arbetsgivaravgifterochskatteavdrag/vaxastod/ansokomvaxastod.4.4a54dc8b19aa6175a151f63.html",
+      },
+    ],
+  },
+
   {
     slug: "kharid-ba-kart-sherkat",
     endastSprak: "fa",
@@ -35,6 +282,7 @@ export const klippartiklar: Article[] = [
       "پرداخت با کارت شرکت به معنی هزینه شرکت نیست. ببینید کدام خریدها را می‌توانید bokföra کنید و کدام را نه.",
     intro:
       "چندی پیش یکی از مشتریان با ما تماس گرفت و گفت: «چون یک مسافرت را با کارت شرکت خریدم، پس باید آن را در شرکت bokföra کنید.» این یکی از رایج‌ترین اشتباهات صاحبان شرکت است، بنابراین خواستیم موضوع را برای همه روشن کنیم.",
+    image: "/assets/blogg/kharid-ba-kart-sherkat.webp",
     imageAlt: "خرید با کارت شرکت و ثبت هزینه در حسابداری",
     metaTitle: "خرید با کارت شرکت: کدام هزینه‌ها قابل ثبت است | Nordic Phoenix",
     metaDescription:
@@ -100,6 +348,7 @@ export const klippartiklar: Article[] = [
       "موجودی حساب بانکی نشان نمی‌دهد شرکت سودده است یا ضررده. ببینید چرا ممکن است پول نداشته باشید ولی سود کرده باشید.",
     intro:
       "«پول تو حسابم ندارم، پس چرا می‌گید سود کردم؟» این سؤال را زیاد می‌شنویم. جواب در تفاوت بین موجودی حساب بانکی و حسابداری شرکت است. این دو عدد تقریباً هیچ‌وقت یکی نیستند.",
+    image: "/assets/blogg/pool-dar-hesab-ya-sood.webp",
     imageAlt: "موجودی حساب بانکی در برابر سود شرکت",
     metaTitle: "پول در حساب بانکی یا سود شرکت | Nordic Phoenix",
     metaDescription:
@@ -153,6 +402,7 @@ export const klippartiklar: Article[] = [
       "Skatteverket مالیات سال بعد شرکت شما را تخمین می‌زند و ماهانه می‌گیرد. ببینید چطور کار می‌کند و چطور می‌توانید آن را تغییر دهید.",
     intro:
       "مالیات علی‌الحساب یا Preliminärskatt مالیاتی است که شرکت شما پیشاپیش و به صورت ماهانه می‌پردازد. بسیاری از صاحبان شرکت نمی‌دانند این مبلغ چطور تعیین می‌شود و اینکه می‌توانند آن را تغییر دهند.",
+    image: "/assets/blogg/maliat-alalhesab-preliminarskatt.webp",
     imageAlt: "مالیات علی‌الحساب شرکت در سوئد",
     metaTitle: "مالیات علی‌الحساب (Preliminärskatt) چیست | Nordic Phoenix",
     metaDescription:
@@ -224,6 +474,7 @@ export const klippartiklar: Article[] = [
       "شرکت شماست، اما پولش نه. ببینید با سه راه قانونی چطور از aktiebolag پول برداشت کنید و فرق آن با enskild firma چیست.",
     intro:
       "«شرکت خودمه، دلم می‌خواد ازش پول بردارم!» این سؤال را مرتب از صاحبان aktiebolag می‌شنویم: چطور می‌توانم درآمد شرکتم را برداشت کنم و از آن استفاده کنم؟ پاسخ کوتاه این است که فقط سه راه قانونی وجود دارد.",
+    image: "/assets/blogg/bardasht-pool-az-aktiebolag.webp",
     imageAlt: "برداشت پول از شرکت سهامی در سوئد",
     metaTitle: "برداشت پول از aktiebolag: سه راه قانونی | Nordic Phoenix",
     metaDescription:

@@ -43,9 +43,8 @@ export type Klipp = {
  * visa något före kontot: klippen publiceras en i veckan, och poängen med
  * dem är att de drar folk till kontot.
  *
- * Sju klipp spelades in i oktober 2026. De fyra som ännu inte är ute ligger
- * färdigkomprimerade i `films/klipp/` utanför repot, för att en fil som inte
- * visas inte ska ligga i bygget. Lägg till ett klipp så här:
+ * Originalen till klippen från hösten 2026 ligger i `films/klipp/` utanför
+ * repot. Lägg till ett klipp så här:
  *
  *  1. kopiera `<slug>.mp4` och `<slug>.jpg` till `public/video/klipp/`
  *  2. lägg en post här med datum och länk från inlägget
@@ -54,6 +53,45 @@ export type Klipp = {
  * dyker upp av sig själv så länge listan inte är tom.
  */
 export const klipp: Klipp[] = [
+  {
+    slug: "spara-underlagen-sju-ar",
+    fil: "/video/klipp/spara-underlagen-sju-ar.mp4",
+    affisch: "/video/klipp/spara-underlagen-sju-ar.jpg",
+    permalank:
+      "https://www.instagram.com/nordic.phoenix.redovisning/reel/DgpEOvbB59B/",
+    publicerad: "2026-12-07",
+    titel: {
+      sv: "Därför ska du spara underlagen i sju år",
+      en: "Why you should keep your records for seven years",
+      fa: "چرا باید مدارک حسابداری را هفت سال نگه دارید",
+    },
+  },
+  {
+    slug: "julgava-till-personalen",
+    fil: "/video/klipp/julgava-till-personalen.mp4",
+    affisch: "/video/klipp/julgava-till-personalen.jpg",
+    permalank:
+      "https://www.instagram.com/nordic.phoenix.redovisning/reel/DgXCL6iKFK5/",
+    publicerad: "2026-11-30",
+    titel: {
+      sv: "Julgåva till personalen, skattefri upp till 600 kronor",
+      en: "Christmas gifts for staff, tax-free up to SEK 600",
+      fa: "هدیه کریسمس به کارمندان، تا ۶۰۰ کرون بدون مالیات",
+    },
+  },
+  {
+    slug: "vaxa-stod-vid-anstallning",
+    fil: "/video/klipp/vaxa-stod-vid-anstallning.mp4",
+    affisch: "/video/klipp/vaxa-stod-vid-anstallning.jpg",
+    permalank:
+      "https://www.instagram.com/nordic.phoenix.redovisning/reel/DgFA_Ktmlcg/",
+    publicerad: "2026-11-23",
+    titel: {
+      sv: "Växa-stöd när du anställer din första och andra medarbetare",
+      en: "Växa-stöd when you hire your first and second employee",
+      fa: "کمک دولتی Växa-stöd برای استخدام کارمند اول و دوم",
+    },
+  },
   {
     slug: "kop-med-foretagskort",
     fil: "/video/klipp/kop-med-foretagskort.mp4",
