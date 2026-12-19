@@ -87,7 +87,7 @@ export function Klipp({ t, locale }: { t: Dictionary; locale: Locale }) {
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={k.affisch}
-                        alt=""
+                        alt={k.titel[locale]}
                         loading="lazy"
                         decoding="async"
                         className="block h-full w-full object-cover transition-transform duration-[.6s] ease-[var(--ease)] group-hover:scale-[1.04]"
