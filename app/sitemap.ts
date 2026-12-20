@@ -1,10 +1,19 @@
 import type { MetadataRoute } from "next";
+import andringsdatum from "@/content/andringsdatum.json";
 import { articles } from "@/content/blog";
 import {
+  articlesForLocale,
+  bloggArtiklarForLocale,
   harVideoguider,
   localesForArticle,
   localesWithBlogIndex,
 } from "@/content/blog-copy";
+import {
+  PERSISK_HUVUDSIDA,
+  artiklarForTjanst,
+  huvudsidansGuider,
+  relateradeArtiklar,
+} from "@/content/inre-lankar";
 import { locations } from "@/content/locations";
 import { persiskaOrter } from "@/content/persisk-orter";
 import {
@@ -14,7 +23,7 @@ import {
 import { services } from "@/content/services";
 import { mallar } from "@/content/templates";
 import { SITE_URL } from "@/content/site";
-import { htmlLang, locales, localePath } from "@/lib/i18n";
+import { htmlLang, locales, localePath, stripLocale } from "@/lib/i18n";
 
 // Krävs av `output: export` — filen genereras en gång vid build.
 export const dynamic = "force-static";
@@ -29,15 +38,60 @@ const abs = (path: string) =>
 /** Sidor som finns på alla tre språk. */
 const TRANSLATED_PATHS = ["/", "/mallar", "/integritetspolicy"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+/**
+ * Artiklar som sidan visar eller länkar till, och som släpps efter datum.
+ *
+ * Månadsutgivningen bygger om sajten utan att någon rör koden. Då ändras
+ * sidorna som listar den nya artikeln, och det syns inte i filen med
+ * ändringsdatum förrän nästa gång den körs. Släppdagen vet vi redan.
+ */
+function artiklarPaSidan(pathname: string): { published: string }[] {
+  const { locale, path } = stripLocale(pathname);
+  const rent = path.replace(/\/+$/, "") || "/";
+  const poster = (lista: { article: { published: string } }[]) =>
+    lista.map((post) => post.article);
 
+  if (rent === "/blogg") return poster(bloggArtiklarForLocale(locale));
+  if (rent === "/videoguider") {
+    return poster(articlesForLocale(locale).filter((p) => p.article.klipp));
+  }
+  const artikel = articles.find((a) => rent === `/blogg/${a.slug}`);
+  if (artikel) {
+    const relaterade =
+      locale === "fa" ? relateradeArtiklar(artikel.slug, locale) : [];
+    return [artikel, ...poster(relaterade)];
+  }
+  if (locale !== "fa") return [];
+  if (rent === PERSISK_HUVUDSIDA) return poster(huvudsidansGuider(locale));
+  const tjanst = services.find((s) => rent === `/tjanster/${s.slug}`);
+  return tjanst ? poster(artiklarForTjanst(tjanst.slug, locale)) : [];
+}
+
+/**
+ * Dagen sidan senast ändrades, ur `content/andringsdatum.json`.
+ *
+ * Här stod tidigare byggtiden, så varje publicering påstod att hundra sidor
+ * var nya. Filen skrivs av `npm run datum`, som jämför sidornas innehåll med
+ * förra gången, se scripts/andringsdatum.mjs. Saknas sidan i filen utelämnas
+ * datumet: inget datum är bättre än ett påhittat.
+ */
+function senastAndrad(url: string): string | undefined {
+  const { pathname } = new URL(url);
+  const rad = (andringsdatum as Record<string, { datum: string } | undefined>)[
+    pathname
+  ];
+  return [rad?.datum, ...artiklarPaSidan(pathname).map((a) => a.published)]
+    .filter((d): d is string => Boolean(d))
+    .sort()
+    .at(-1);
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
   /* Videoguiderna finns bara på de språk som har klipptexter. Alternates
      listar exakt den uppsättningen, aldrig en adress som pekas om. */
   const videoguidSprak = locales.filter(harVideoguider);
   const videoguider = videoguidSprak.map((locale) => ({
     url: abs(localePath(locale, "/videoguider")),
-    lastModified,
     changeFrequency: "weekly" as const,
     priority: 0.6,
     alternates: {
@@ -53,7 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const translated = TRANSLATED_PATHS.flatMap((path) =>
     locales.map((locale) => ({
       url: abs(localePath(locale, path)),
-      lastModified,
       changeFrequency: "monthly" as const,
       /* Mallsidan är en innehållssida som ska hittas på egen hand, till
          skillnad från integritetspolicyn som bara finns för att den måste. */
@@ -73,7 +126,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blog = [
     ...bloggSprak.map((locale) => ({
       url: abs(localePath(locale, "/blogg")),
-      lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.6,
       alternates: {
@@ -90,7 +142,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const path = `/blogg/${article.slug}`;
       return sprak.map((locale) => ({
         url: abs(localePath(locale, path)),
-        lastModified: new Date(article.published),
         changeFrequency: "yearly" as const,
         priority: 0.5,
         alternates: {
@@ -108,7 +159,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
        /sv/redovisningsbyra byggdes men aldrig kom med i sitemap. */
     ...localesWithLocationIndex().map((locale) => ({
       url: abs(localePath(locale, "/redovisningsbyra")),
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
       alternates: {
@@ -127,7 +177,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const path = `/redovisningsbyra/${l.slug}`;
       return sprak.map((locale) => ({
         url: abs(localePath(locale, path)),
-        lastModified,
         changeFrequency: "monthly" as const,
         priority: 0.8,
         alternates: {
@@ -147,7 +196,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const tjanster = tjanstePaths.flatMap((path) =>
     locales.map((locale) => ({
       url: abs(localePath(locale, path)),
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: path === "/tjanster" ? 0.8 : 0.9,
       alternates: {
@@ -175,14 +223,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const bevarade = [
     {
       url: abs("/persisk-redovisningsbyra-stockholm"),
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.9,
       alternates: { languages: persiskaSprak },
     },
     {
       url: abs(localePath("sv", "/persisk-redovisningsbyra")),
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.9,
       alternates: { languages: persiskaSprak },
@@ -191,7 +237,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
        alternates: det finns ingen annan språkversion att peka ut. */
     ...persiskaOrter.map((ort) => ({
       url: abs(localePath("sv", `/persisk-redovisningsbyra/${ort.slug}`)),
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
@@ -208,7 +253,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const landningssidor = [
     {
       url: abs("/ekonomisk-halsokontroll"),
-      lastModified,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     },
@@ -230,7 +274,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((mall) => mall.sort === "egen")
     .map((mall) => ({
       url: new URL(`/mallar/${mall.fil}`, SITE_URL).toString(),
-      lastModified,
       changeFrequency: "yearly" as const,
       priority: 0.6,
     }));
@@ -244,5 +287,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blog,
     ...videoguider,
     ...mallfiler,
-  ];
+  ].map((post) => ({ ...post, lastModified: senastAndrad(post.url) }));
 }

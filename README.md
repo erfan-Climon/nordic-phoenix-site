@@ -314,6 +314,20 @@ Statisk export, fungerar på vilken statisk host som helst.
 | Build output directory | `out` |
 | Node version | 20 eller senare |
 
+### Ändringsdatum i webbplatskartan
+
+Före varje push som ändrar innehåll:
+
+```bash
+npm run build && npm run datum
+```
+
+`npm run datum` jämför sidornas innehåll med förra gången och ger bara de
+ändrade sidorna nytt datum i `content/andringsdatum.json`. Committa filen.
+Glöms det bort händer inget farligt: sidorna behåller sitt gamla datum.
+Månadsutgivningen behöver inte köra något, släppta artiklar räknas in
+automatiskt.
+
 ## Kvar att göra
 
 - Hero-videon är 4K (5 MB) och är sidans största tyngd. Byt mot 1080p H.264 +
