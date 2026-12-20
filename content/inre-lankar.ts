@@ -70,6 +70,7 @@ const KARTA: Record<string, Koppling> = {
   "bokslut-checklista": {
     tjanster: ["bokslut-och-arsredovisning"],
     artiklar: [
+      "payan-sal-mali-31-december",
       "k2-k3-nya-regler-2026",
       "skatteplanering-infor-arsskiftet",
       "bayegani-madarek-hesabdari",
@@ -114,6 +115,13 @@ const KARTA: Record<string, Koppling> = {
   "spara-bokforing-kvitton-digitalt": {
     tjanster: ["digitalisering-och-struktur"],
     artiklar: ["bayegani-madarek-hesabdari", "kharid-ba-kart-sherkat"],
+  },
+  "payan-sal-mali-31-december": {
+    tjanster: ["bokslut-och-arsredovisning", "bokforing-och-redovisning"],
+    artiklar: [
+      "bokslut-checklista",
+      "bayegani-madarek-hesabdari",
+    ],
   },
   "sabt-sherkat-dar-sweden": {
     tjanster: ["foretagsstart-och-registreringar"],

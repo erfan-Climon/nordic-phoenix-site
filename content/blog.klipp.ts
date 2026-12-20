@@ -26,6 +26,146 @@ import type { Article } from "@/content/blog";
  */
 export const klippartiklar: Article[] = [
   {
+    /* Filmen publicerades på Instagram den 20 december 2026:
+       https://www.instagram.com/nordic.phoenix.redovisning/reel/DhK9vvqqo64/
+       Originalfilen har inte kommit in. Tills dess saknas `klipp`, och
+       artikeln står i blogglistan i stället för på videosidan. När filen
+       finns: lägg posten i klipp.ts, sätt `klipp` här och ta om stillbilden
+       ur originalet.
+
+       bokslut-checklista går igenom hela bokslutet. Den här håller sig till
+       de tre sakerna i filmen, alltså det som ska göras före årsskiftet. */
+    slug: "payan-sal-mali-31-december",
+    endastSprak: "fa",
+    tag: "پایان سال مالی",
+    date: "دسامبر ۲۰۲۶",
+    published: "2026-12-20",
+    readingMinutes: 4,
+    title: "پایان سال مالی در سوئد: سه کار پیش از ۳۱ دسامبر",
+    titleLead: "پایان سال مالی در سوئد:",
+    titleAccent: "سه کار پیش از ۳۱ دسامبر",
+    excerpt:
+      "برای بیشتر شرکت‌ها سال مالی ۳۱ دسامبر تمام می‌شود. سه کار ساده پیش از پایان سال: رسیدها، فاکتورهای ۲۰۲۶ و تطبیق بانک با دفاتر.",
+    intro:
+      "۳۱ دسامبر نزدیک است و برای بیشتر شرکت‌ها سال مالی همان روز تمام می‌شود. اگر پیش از آن سه کار را انجام دهید، بستن حساب‌ها در ژانویه بسیار ساده‌تر می‌شود: رسیدها را جمع کنید، فاکتورهای ۲۰۲۶ را بررسی کنید و بانک را با دفاتر تطبیق دهید.",
+    image: "/assets/blogg/payan-sal-mali-31-december.webp",
+    imageAlt:
+      "تصویر کارتونی از علی نهرودی که با نگرانی به تقویم پایان سال اشاره می‌کند",
+    metaTitle: "پایان سال مالی در سوئد: سه کار پیش از ۳۱ دسامبر | Nordic Phoenix",
+    metaDescription:
+      "سال مالی شرکت شما ۳۱ دسامبر تمام می‌شود؟ رسیدها را جمع کنید، فاکتورهای ۲۰۲۶ را بررسی کنید و بانک را با دفاتر تطبیق دهید. راهنمای کوتاه فارسی.",
+    blocks: [
+      { type: "heading", text: "آیا سال مالی شما ۳۱ دسامبر تمام می‌شود؟" },
+      {
+        type: "paragraph",
+        text: "در enskild firma سال مالی همان سال تقویمی است و ۳۱ دسامبر تمام می‌شود. تنها استثنا سال شروع کار است که می‌تواند کوتاه‌تر یا طولانی‌تر باشد، اما نه بیشتر از ۱۸ ماه.",
+      },
+      {
+        type: "paragraph",
+        text: "aktiebolag می‌تواند سال مالی دیگری داشته باشد که به آن brutet räkenskapsår می‌گویند، مثلاً از ۱ ژوئیه تا ۳۰ ژوئن. اگر مطمئن نیستید، در اساسنامه شرکت (bolagsordning) نگاه کنید. سال مالی شما آنجا نوشته شده است.",
+      },
+
+      { type: "heading", text: "۱. رسیدها را جمع‌آوری کنید" },
+      {
+        type: "paragraph",
+        text: "هر ثبت حسابداری باید سند داشته باشد. پیدا کردن رسیدی که هفته پیش گرفته‌اید آسان است، اما پیدا کردن همان رسید در ماه مارس نه. این جاها را بگردید:",
+      },
+      {
+        type: "list",
+        items: [
+          "ایمیل‌ها: فاکتور و رسید اشتراک‌ها، بلیت‌ها و خریدهای اینترنتی.",
+          "کیف پول، ماشین و جیب کت: رسید پارکینگ، بنزین و ناهار کاری.",
+          "کارت شخصی: خریدهایی که با پول خودتان برای شرکت کرده‌اید.",
+          "فروشگاه‌ها و تأمین‌کنندگان: اگر رسیدی گم شده، همین حالا نسخه دوباره بخواهید.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "از ۱ ژوئیه ۲۰۲۴ لازم نیست رسید کاغذی را بعد از اسکن نگه دارید، به شرط آنکه نسخه دیجیتال در برنامه حسابداری ذخیره شده باشد و قابل تغییر یا حذف نباشد.",
+      },
+
+      { type: "heading", text: "۲. فاکتورهای ۲۰۲۶ را بررسی کنید" },
+      {
+        type: "list",
+        items: [
+          "کار انجام‌شده: آیا برای همه کارهایی که در سال ۲۰۲۶ تمام شده فاکتور فرستاده‌اید؟",
+          "فاکتورهای پرداخت‌نشده مشتریان: فهرست کنید چه کسی هنوز پول نداده و یادآوری بفرستید.",
+          "فاکتورهای دریافتی: آیا همه فاکتورهای تأمین‌کنندگان رسیده و ثبت شده است؟",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "یک اشتباه رایج درباره روش نقدی (kontantmetoden) است. در طول سال، خرید و فروش را وقتی ثبت می‌کنید که پول جابه‌جا می‌شود. اما در پایان سال مالی باید همه طلب‌ها و بدهی‌های پرداخت‌نشده را هم ثبت کنید. پس فاکتوری که در دسامبر فرستاده‌اید و در ژانویه پرداخت می‌شود، در حساب‌های ۲۰۲۶ می‌آید.",
+      },
+
+      { type: "heading", text: "۳. بانک را با دفاتر تطبیق دهید" },
+      {
+        type: "paragraph",
+        text: "مانده حساب بانکی در ۳۱ دسامبر باید با مانده همان حساب در دفاتر یکی باشد. اگر یکی نیست، معمولاً یکی از این‌ها دلیل آن است:",
+      },
+      {
+        type: "list",
+        items: [
+          "خریدی که ثبت نشده، چون رسید آن نرسیده است.",
+          "پرداختی که دو بار ثبت شده است.",
+          "پولی که بین حساب شخصی و حساب شرکت جابه‌جا شده است.",
+          "کارمزد بانک یا بهره‌ای که فراموش شده است.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "حساب مالیاتی شرکت (skattekonto) را هم به همین شکل کنترل کنید. نگاه کردن به آن چند دقیقه طول می‌کشد و اختلاف‌ها را زود نشان می‌دهد.",
+      },
+
+      { type: "heading", text: "بعد از ۳۱ دسامبر چه تاریخ‌هایی مهم است؟" },
+      {
+        type: "paragraph",
+        text: "اگر سال مالی شما ۳۱ دسامبر ۲۰۲۶ تمام می‌شود، این تاریخ‌ها را در تقویم بنویسید:",
+      },
+      {
+        type: "list",
+        items: [
+          "برای enskild firma: اظهارنامه با ضمیمه NE تا ۳ مه ۲۰۲۷، و moms سالانه تا ۱۲ مه ۲۰۲۷ اگر با کشورهای دیگر اتحادیه اروپا تجارت ندارید.",
+          "برای aktiebolag: گزارش سالانه (årsredovisning) باید در مدت هفت ماه از پایان سال مالی به Bolagsverket برسد. جریمه اولین تأخیر ۷٬۵۰۰ کرون است.",
+          "برای aktiebolag: اظهارنامه Inkomstdeklaration 2 تا ۲ اوت ۲۰۲۷.",
+          "اگر aktiebolag شما باید بیش از ۳۰٬۰۰۰ کرون مالیات اضافه بپردازد: با واریز تا ۱۲ فوریه ۲۰۲۷ به skattekonto می‌توان از بهره (kostnadsränta) جلوگیری کرد. برای مبالغ کمتر، تاریخ ۳ مه ۲۰۲۷ است.",
+        ],
+      },
+    ],
+    checklist: [
+      "رسیدهای ایمیل، کیف پول و ماشین را جمع و ثبت کنید.",
+      "برای همه کارهای تمام‌شده سال ۲۰۲۶ فاکتور بفرستید.",
+      "فهرست طلب‌ها و بدهی‌های پرداخت‌نشده در ۳۱ دسامبر را تهیه کنید.",
+      "مانده بانک و skattekonto را با دفاتر مقایسه کنید.",
+      "تاریخ‌های سال ۲۰۲۷ را در تقویم بنویسید.",
+    ],
+    faq: [],
+    cta: "مطمئن نیستید حساب‌های سال ۲۰۲۶ آماده است؟ به فارسی با ما صحبت کنید. گفت‌وگوی اول رایگان است.",
+    kallor: [
+      {
+        titel: "Skatteverket, Bokföring, vad kräver lagen?",
+        url: "https://www.skatteverket.se/foretag/drivaforetag/bokforingochbokslut/bokforingvadkraverlagen.4.18e1b10334ebe8bc80005195.html",
+      },
+      {
+        titel: "Skatteverket, Deklarera enskild näringsverksamhet",
+        url: "https://www.skatteverket.se/foretag/inkomstdeklaration/deklareraenskildnaringsverksamhet.4.133ff59513d6f9ee2ebf00.html",
+      },
+      {
+        titel:
+          "Skatteverket, Deklarera åt ett aktiebolag eller en ekonomisk förening",
+        url: "https://www.skatteverket.se/foretag/inkomstdeklaration/deklareraatettaktiebolagellerenekonomiskforening.4.46ae6b26141980f1e2d1261.html",
+      },
+      {
+        titel: "Bolagsverket, Ändra räkenskapsår för aktiebolag",
+        url: "https://bolagsverket.se/foretag/aktiebolag/drivaaktiebolag/andrarakenskapsarforaktiebolag.581.html",
+      },
+      {
+        titel: "Bolagsverket, Årsredovisningsguiden för aktiebolag",
+        url: "https://bolagsverket.se/foretag/aktiebolag/arsredovisningforaktiebolag/arsredovisningsguidenforaktiebolag.5550.html",
+      },
+    ],
+  },
+  {
     slug: "bayegani-madarek-hesabdari",
     endastSprak: "fa",
     klipp: "spara-underlagen-sju-ar",
