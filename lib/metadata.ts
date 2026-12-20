@@ -187,6 +187,51 @@ export function breadcrumbJsonLd(
 }
 
 /**
+ * Byrån som enhet i schemat, en enda gång och med fast `@id`.
+ *
+ * Varje sida beskrev tidigare byrån för sig. Ahrefs räknade 81 sidor med fel:
+ * `inLanguage` och `availableLanguage` finns inte på Service eller
+ * AccountingService enligt schema.org, och tjänsterna på startsidan angav
+ * byrån utan adress, vilket Google kräver för lokala företag. Språken hör
+ * hemma i `knowsLanguage` på företaget och i en ServiceChannel på tjänsten.
+ *
+ * prs är dari, persiskan i Afghanistan. Byrån tar emot kunder på dari
+ * (Erfan 2026-11-20).
+ */
+const FORETAG_ID = `${SITE_URL}/#foretag`;
+const SPRAK = ["sv", "en", "fa", "prs"];
+
+export function foretagJsonLd() {
+  return {
+    "@type": "AccountingService",
+    "@id": FORETAG_ID,
+    name: company.legalName,
+    identifier: company.orgNumber,
+    telephone: phone.international,
+    url: absolutUrl("/"),
+    image: `${SITE_URL}/assets/phoenix-logo.png`,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: company.street,
+      postalCode: company.postalCode,
+      addressLocality: company.city,
+      addressRegion: company.region,
+      addressCountry: company.country,
+    },
+    knowsLanguage: SPRAK,
+  };
+}
+
+/** Språken en tjänst ges på. `url` är sidan där kunden hör av sig. */
+export function tjanstesprakJsonLd(url: string, sprak: string[] = SPRAK) {
+  return {
+    "@type": "ServiceChannel",
+    serviceUrl: url,
+    availableLanguage: sprak,
+  };
+}
+
+/**
  * AccountingService-schema. Byrån tar emot kunder i hela Sverige digitalt,
  * därför både adress och areaServed.
  */
@@ -194,7 +239,11 @@ export function accountingServiceJsonLd(locale: Locale) {
   const t = getDictionary(locale);
   return {
     "@context": "https://schema.org",
-    "@type": "AccountingService",
+    /* Organization står med uttryckligen. AccountingService är en undertyp,
+       men Ahrefs och en del AI-tjänster letar bara efter typen Organization
+       för att koppla sajten till profilerna i sameAs. */
+    "@type": ["Organization", "AccountingService"],
+    "@id": FORETAG_ID,
     name: company.legalName,
     alternateName: company.shortName,
     description: t.meta.description,
@@ -219,7 +268,7 @@ export function accountingServiceJsonLd(locale: Locale) {
       longitude: company.geo.lng,
     },
     areaServed: { "@type": "Country", name: "Sweden" },
-    availableLanguage: ["sv", "en", "fa"],
+    knowsLanguage: SPRAK,
     /* Öppettiderna som de står i företagsprofilen. Profilen visar dem redan,
        sajten sa ingenting, och två källor där bara den ena uttalar sig är en
        svagare koppling än två som säger samma sak. */
@@ -265,7 +314,7 @@ export function accountingServiceJsonLd(locale: Locale) {
             name: copy.name,
             description: copy.metaDescription,
             url: absolutUrl(`${localePath(locale, "/tjanster")}/${service.slug}`),
-            provider: { "@type": "AccountingService", name: company.legalName },
+            provider: foretagJsonLd(),
           },
         };
       }),

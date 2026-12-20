@@ -49,7 +49,7 @@ export const persiskaOrter: PersiskOrt[] = [
     metaTitle:
       "Persisk redovisningsbyrå Göteborg | Bokföring på persiska och svenska",
     metaDescription:
-      "Persisktalande redovisningsbyrå för företagare i Göteborg. Bokföring, moms vid import, lön, bokslut och deklaration på persiska eller svenska. Digitalt, med samtal på ditt språk.",
+      "Persisktalande redovisningsbyrå för företagare i Göteborg. Bokföring, moms vid import, lön, bokslut och deklaration på persiska eller svenska.",
     h1Lead: "Persisk redovisningsbyrå för",
     h1Accent: "företagare i Göteborg",
     persiskRad: "حسابدار فارسی‌زبان برای یوتبوری",
@@ -98,7 +98,7 @@ export const persiskaOrter: PersiskOrt[] = [
     metaTitle:
       "Persisk redovisningsbyrå Malmö | Persisktalande redovisningskonsult",
     metaDescription:
-      "Persisktalande redovisningsbyrå för företagare i Malmö. Bokföring, moms vid handel med Danmark, lön, bokslut och deklaration på persiska eller svenska. Digitalt i hela Skåne.",
+      "Persisktalande redovisningsbyrå i Malmö. Bokföring, moms vid handel med Danmark, lön, bokslut och deklaration på persiska eller svenska.",
     h1Lead: "Persisk redovisningsbyrå för",
     h1Accent: "företagare i Malmö",
     persiskRad: "حسابدار فارسی‌زبان برای مالمو",
@@ -147,7 +147,7 @@ export const persiskaOrter: PersiskOrt[] = [
     metaTitle:
       "Persisk redovisningsbyrå Uppsala | Bokföring på persiska och svenska",
     metaDescription:
-      "Persisktalande redovisningsbyrå för företagare i Uppsala. Hjälp att välja bolagsform, starta rätt och sköta bokföring, moms och deklaration på persiska eller svenska.",
+      "Persisktalande redovisningsbyrå i Uppsala. Hjälp att välja bolagsform, starta rätt och sköta bokföring, moms och deklaration på persiska eller svenska.",
     h1Lead: "Persisk redovisningsbyrå för",
     h1Accent: "företagare i Uppsala",
     persiskRad: "حسابدار فارسی‌زبان برای اوپسالا",

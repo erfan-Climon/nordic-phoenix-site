@@ -594,7 +594,7 @@ export const klippartiklar: Article[] = [
     kallor: [
       {
         titel: "Skatteverket, Preliminärskatt för företag och föreningar",
-        url: "https://www.skatteverket.se/foretag/skatterochavdrag/preliminarskattforforetagochforeningar.4.3152d9ac158968eb8fd3a0.html",
+        url: "https://www.skatteverket.se/foretag/skatterochavdrag/skattekontobetalaochfatillbaka/preliminarskattforforetagochforeningar.4.233f91f71260075abe8800010616.html",
       },
     ],
   },

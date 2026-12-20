@@ -6,9 +6,9 @@ import { huvudsidansGuider, lankTexterFa } from "@/content/inre-lankar";
 import { cities } from "@/content/locations";
 import { services } from "@/content/services";
 import { getServiceCopy } from "@/content/service-copy";
-import { company, phone, whatsappUrl } from "@/content/site";
+import { phone, whatsappUrl } from "@/content/site";
 import { htmlLang, localePath } from "@/lib/i18n";
-import { absolutUrl, buildMetadata } from "@/lib/metadata";
+import { absolutUrl, buildMetadata, foretagJsonLd } from "@/lib/metadata";
 
 /**
  * Den enda undersida som fanns på den gamla sajten och som rankar i dag.
@@ -104,22 +104,8 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "AccountingService",
-      name: company.legalName,
-      identifier: company.orgNumber,
-      url: absolutUrl(PATH),
-      telephone: phone.international,
-      inLanguage: "fa",
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: company.street,
-        postalCode: company.postalCode,
-        addressLocality: company.city,
-        addressRegion: company.region,
-        addressCountry: company.country,
-      },
-      availableLanguage: ["fa", "prs", "sv", "en"],
-      areaServed: { "@type": "Country", name: "Sverige" },
+      ...foretagJsonLd(),
+      areaServed: { "@type": "Country", name: "Sweden" },
     },
     {
       "@type": "FAQPage",

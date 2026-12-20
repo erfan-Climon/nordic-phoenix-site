@@ -10,9 +10,14 @@ import { ortPath } from "@/content/location-copy";
 import { cities } from "@/content/locations";
 import { getService, type Service } from "@/content/services";
 import { getServiceCopy } from "@/content/service-copy";
-import { company, phone, whatsappUrl } from "@/content/site";
-import { getDictionary, htmlLang, type Locale, localePath } from "@/lib/i18n";
-import { absolutUrl, breadcrumbJsonLd } from "@/lib/metadata";
+import { phone, whatsappUrl } from "@/content/site";
+import { getDictionary, type Locale, localePath } from "@/lib/i18n";
+import {
+  absolutUrl,
+  breadcrumbJsonLd,
+  foretagJsonLd,
+  tjanstesprakJsonLd,
+} from "@/lib/metadata";
 import { forstaMeningen } from "@/lib/text";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
 import { showsPricing } from "@/lib/pricing-visible";
@@ -44,26 +49,8 @@ export function ServicePage({
     description: copy.metaDescription,
     url,
     areaServed: { "@type": "Country", name: "Sverige" },
-    provider: {
-      "@type": "AccountingService",
-      name: company.legalName,
-      identifier: company.orgNumber,
-      telephone: phone.international,
-      url: absolutUrl("/"),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: company.street,
-        postalCode: company.postalCode,
-        addressLocality: company.city,
-        addressRegion: company.region,
-        addressCountry: company.country,
-      },
-    },
-    /* prs är dari, persiskan i Afghanistan. Byrån tar emot kunder på dari
-       (Erfan 2026-11-20), och utan koden finns det ingenstans för en sökmotor
-       eller en AI att läsa det. */
-    availableLanguage: ["sv", "en", "fa", "prs"],
-    inLanguage: htmlLang[locale],
+    provider: foretagJsonLd(),
+    availableChannel: tjanstesprakJsonLd(url),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: copy.name,

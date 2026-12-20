@@ -4,9 +4,15 @@ import { notFound } from "next/navigation";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
 import { getLocation } from "@/content/locations";
 import { getPersiskOrt, persiskaOrter } from "@/content/persisk-orter";
-import { company, phone, whatsappUrl } from "@/content/site";
+import { phone, whatsappUrl } from "@/content/site";
 import { isLocale, localePath } from "@/lib/i18n";
-import { absolutUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/metadata";
+import {
+  absolutUrl,
+  breadcrumbJsonLd,
+  buildMetadata,
+  foretagJsonLd,
+  tjanstesprakJsonLd,
+} from "@/lib/metadata";
 
 /**
  * Stadssidorna under Persisk redovisningsbyrå, på svenska.
@@ -72,31 +78,13 @@ export default async function PersiskOrtPage({
     serviceType: "Redovisning och bokföring på persiska",
     description: ort.metaDescription,
     url,
-    inLanguage: ["sv"],
-    availableLanguage: [
-      { "@type": "Language", name: "Persian", alternateName: "fa" },
-      { "@type": "Language", name: "Swedish", alternateName: "sv" },
-    ],
+    availableChannel: tjanstesprakJsonLd(url, ["fa", "sv"]),
     areaServed: {
       "@type": "City",
       name: ort.name,
       containedInPlace: { "@type": "State", name: ort.region },
     },
-    provider: {
-      "@type": "AccountingService",
-      name: company.legalName,
-      identifier: company.orgNumber,
-      telephone: phone.international,
-      url: absolutUrl("/"),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: company.street,
-        postalCode: company.postalCode,
-        addressLocality: company.city,
-        addressRegion: company.region,
-        addressCountry: company.country,
-      },
-    },
+    provider: foretagJsonLd(),
   };
 
   const faqJsonLd = {

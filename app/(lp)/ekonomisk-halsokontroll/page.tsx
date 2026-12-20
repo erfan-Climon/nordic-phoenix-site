@@ -8,10 +8,10 @@ import {
 } from "@/components/lp/Knappar";
 import { LeadFormular } from "@/components/lp/LeadFormular";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
-import { company, halsokontroll, phone, SITE_URL } from "@/content/site";
+import { company, halsokontroll, phone } from "@/content/site";
 import { Epostlank } from "@/components/ui/Epostlank";
 import { getDictionary } from "@/lib/i18n";
-import { absolutUrl, buildMetadata } from "@/lib/metadata";
+import { absolutUrl, buildMetadata, foretagJsonLd } from "@/lib/metadata";
 
 /**
  * Landningssida för den ekonomiska hälsokontrollen.
@@ -119,15 +119,8 @@ const jsonLd = {
       "@type": "Service",
       name: "بررسی وضعیت مالی شرکت",
       serviceType: "Ekonomisk hälsokontroll",
-      inLanguage: "fa",
       url: absolutUrl(PATH),
-      provider: {
-        "@type": "AccountingService",
-        name: company.legalName,
-        identifier: company.orgNumber,
-        telephone: phone.international,
-        url: `${SITE_URL}/`,
-      },
+      provider: foretagJsonLd(),
       areaServed: { "@type": "Country", name: "Sweden" },
       offers: {
         "@type": "Offer",

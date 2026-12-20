@@ -10,8 +10,13 @@ import {
   phone,
   whatsappUrl,
 } from "@/content/site";
-import { getDictionary, htmlLang, type Locale, localePath } from "@/lib/i18n";
-import { absolutUrl, breadcrumbJsonLd } from "@/lib/metadata";
+import { getDictionary, type Locale, localePath } from "@/lib/i18n";
+import {
+  absolutUrl,
+  breadcrumbJsonLd,
+  foretagJsonLd,
+  tjanstesprakJsonLd,
+} from "@/lib/metadata";
 import { PhoneNumber } from "@/components/ui/PhoneNumber";
 import { KontaktSektion } from "@/components/kontakt/KontaktSektion";
 import { showsPricing } from "@/lib/pricing-visible";
@@ -48,19 +53,7 @@ export function LocationPage({
       containedInPlace: { "@type": "State", name: copy.region },
     },
     provider: {
-      "@type": "AccountingService",
-      name: company.legalName,
-      identifier: company.orgNumber,
-      telephone: phone.international,
-      url: absolutUrl("/"),
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: company.street,
-        postalCode: company.postalCode,
-        addressLocality: company.city,
-        addressRegion: company.region,
-        addressCountry: company.country,
-      },
+      ...foretagJsonLd(),
       /* Bara på kontorsorten. Där är adressen sidans ämne, och samma
          position, öppettider och kartlänk som i företagsprofilen gör att
          Google kan knyta sidan till profilen och till kartresultaten. */
@@ -83,8 +76,7 @@ export function LocationPage({
           }
         : {}),
     },
-    availableLanguage: ["sv", "en", "fa"],
-    inLanguage: htmlLang[locale],
+    availableChannel: tjanstesprakJsonLd(url),
   };
 
   const faqJsonLd = {

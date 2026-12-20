@@ -5,9 +5,15 @@ import { PhoneNumber } from "@/components/ui/PhoneNumber";
 import { persiskaOrter } from "@/content/persisk-orter";
 import { services } from "@/content/services";
 import { getServiceCopy } from "@/content/service-copy";
-import { company, phone, whatsappUrl } from "@/content/site";
+import { phone, whatsappUrl } from "@/content/site";
 import { htmlLang, isLocale, localePath } from "@/lib/i18n";
-import { absolutUrl, breadcrumbJsonLd, buildMetadata } from "@/lib/metadata";
+import {
+  absolutUrl,
+  breadcrumbJsonLd,
+  buildMetadata,
+  foretagJsonLd,
+  tjanstesprakJsonLd,
+} from "@/lib/metadata";
 
 /**
  * Den svenskspråkiga sidan för persisk redovisning.
@@ -210,27 +216,9 @@ export default async function PersiskRedovisningsbyraPage({
     description:
       "Bokföring, lön, moms, bokslut, årsredovisning och deklaration på persiska och svenska för företagare i Sverige.",
     url,
-    inLanguage: ["fa", "sv"],
-    availableLanguage: [
-      { "@type": "Language", name: "Persian", alternateName: "fa" },
-      { "@type": "Language", name: "Dari", alternateName: "prs" },
-      { "@type": "Language", name: "Swedish", alternateName: "sv" },
-    ],
+    availableChannel: tjanstesprakJsonLd(url, ["fa", "prs", "sv"]),
     areaServed: { "@type": "Country", name: "Sweden" },
-    provider: {
-      "@type": "AccountingService",
-      name: company.legalName,
-      identifier: company.orgNumber,
-      telephone: phone.international,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: company.street,
-        postalCode: company.postalCode,
-        addressLocality: company.city,
-        addressRegion: company.region,
-        addressCountry: company.country,
-      },
-    },
+    provider: foretagJsonLd(),
   };
 
   const faqJsonLd = {

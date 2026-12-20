@@ -529,7 +529,7 @@ const ALLA: Article[] = [
       },
       {
         titel: "Partiets eget program: Centerpartiet, Valmanifest 2026",
-        url: "https://www.centerpartiet.se/centerpartiets-politik/valmanifest-2026",
+        url: "https://www.centerpartiet.se/download/18.2304b8681a12f4e6a3018528/1792400183432/Valmanifest%202026-%20slutgiltig.pdf",
       },
       {
         titel: "Partiets eget program: Socialdemokraterna, Valprogram 2026",
